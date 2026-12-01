@@ -1,0 +1,25 @@
+experiment,model,setting,accuracy
+knowledge base (MiniLM top-3),0.5B,none (no context),48.4
+knowledge base (MiniLM top-3),0.5B,intro textbook,43.9
+knowledge base (MiniLM top-3),0.5B,OpenStax chapter summaries,53.2
+knowledge base (MiniLM top-3),0.5B,OpenStax full text,52.6
+knowledge base (MiniLM top-3),1.5B,none (no context),75.8
+knowledge base (MiniLM top-3),1.5B,intro textbook,72.3
+knowledge base (MiniLM top-3),1.5B,OpenStax chapter summaries,72.6
+knowledge base (MiniLM top-3),1.5B,OpenStax full text,72.6
+knowledge base (MiniLM top-3),3B,none (no context),79.7
+knowledge base (MiniLM top-3),3B,intro textbook,75.8
+knowledge base (MiniLM top-3),3B,OpenStax chapter summaries,77.4
+knowledge base (MiniLM top-3),3B,OpenStax full text,76.8
+"retriever (OpenStax full text, top-3)",0.5B,MiniLM,52.6
+"retriever (OpenStax full text, top-3)",0.5B,bge-base,51.6
+"retriever (OpenStax full text, top-3)",0.5B,BM25,49.7
+"retriever (OpenStax full text, top-3)",0.5B,bge + BM25 (RRF),52.9
+"retriever (OpenStax full text, top-3)",0.5B,bge + BM25 + re-ranking,51.0
+selective retrieval (threshold set on college_biology),0.5B,context only if re-ranker score > -3.50 (86% of questions),50.3
+selective retrieval (threshold set on college_biology),1.5B,context only if re-ranker score > 5.92 (3% of questions),76.1
+selective retrieval (threshold set on college_biology),3B,context only if re-ranker score > -1.66 (72% of questions),79.4
+"NLI verification (nli-deberta-v3-base, entailment - contradiction)",-,no evidence,39.4
+"NLI verification (nli-deberta-v3-base, entailment - contradiction)",-,top-3 chunks for the question,38.7
+"NLI verification (nli-deberta-v3-base, entailment - contradiction)",-,top-3 chunks per option,40.3
+"NLI verification (nli-deberta-v3-base, entailment - contradiction)",-,random chunks per option,28.1

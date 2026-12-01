@@ -1,0 +1,10 @@
+a,b,a_only,b_only,p_value
+generate/none,generate/none_use_line,40,31,0.3425
+generate/none,generate/retrieved,65,44,0.0549
+generate/random_s0,generate/retrieved,2,0,0.5
+generate/retrieved,generate/gold,36,44,0.434
+logprob/none,logprob/retrieved,11,10,1.0
+logprob/random_s0,logprob/retrieved,12,9,0.6636
+logprob/random_s1,logprob/retrieved,8,4,0.3877
+logprob/random_s2,logprob/retrieved,12,5,0.1435
+logprob/retrieved,logprob/gold,1,65,0.0
