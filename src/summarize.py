@@ -57,7 +57,10 @@ def load_probs():
     rerank = np.array(json.loads((R / "qwen/retrieval_clean.json").read_text())["rerank_scores"])
     probs, sciq = {}, {}
     for run in RUNS:
-        z = dict(np.load(R / f"qwen/probs/{run}.npz"))
+        path = R / f"qwen/probs/{run}.npz"
+        if not path.exists():
+            continue
+        z = dict(np.load(path))
         if "sciq_answers" in z:
             sciq[run] = (z.pop("sciq_answers"), z.pop("sciq_none"), z.pop("sciq_gold"))
         z.update(all_ensembles(z, rerank) if "chunk1" in z else {})

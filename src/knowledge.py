@@ -7,8 +7,10 @@
     python -m src.knowledge --intro_pdf Basic-Biology-an-introduction.pdf --out data/intro_chunks.jsonl
     python -m src.knowledge --openstax_pdf Biology2e.pdf --out data/openstax_chunks.jsonl
 
-data/openstax_chunks.jsonl in this repository is the output of the second command; PDF text
-extraction can differ slightly between pypdf versions.
+PDFs: https://www.basicbiology.net/wp-content/uploads/edd/2018/05/Basic-Biology-an-introduction.pdf
+and https://openstax.org/details/books/biology-2e ("Download a PDF"). data/openstax_chunks.jsonl
+in this repository is the output of the second command; PDF text extraction can differ slightly
+between pypdf versions.
 """
 
 import argparse
@@ -17,10 +19,6 @@ import re
 from pathlib import Path
 
 import nltk
-
-INTRO_URL = "https://www.basicbiology.net/wp-content/uploads/edd/2018/05/Basic-Biology-an-introduction.pdf"
-OPENSTAX_URL = "https://openstax.org/details/books/biology-2e"
-
 
 def pack_sentences(sentences, max_words=100, split_long=True):
     """Greedily pack consecutive sentences into chunks of at most max_words words."""

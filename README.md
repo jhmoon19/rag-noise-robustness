@@ -162,7 +162,7 @@ results/other_attempts.csv
 ```bash
 pip install -r requirements.txt
 
-# stage 1 (needs the course textbook PDF, see src/knowledge.py)
+# stage 1 (download link of the textbook PDF in src/knowledge.py)
 python -m src.knowledge --intro_pdf Basic-Biology-an-introduction.pdf --out data/intro_chunks.jsonl
 python -m src.gpt2_diagnosis --out results/gpt2/predictions.csv
 
@@ -178,8 +178,11 @@ python -m src.evidence --out results/qwen/questions.csv
 python -m src.summarize
 ```
 
-`python -m src.summarize` on its own rebuilds every table in `results/` from the saved option
-probabilities and predictions, without a GPU.
+The commands show the 1.5B model; the others take a different `--model`, and the other
+fine-tuning variants `--variant no_context` or `--variant gold` (the 0.5B runs used the default
+`--batch_size 4 --grad_accum 2`). Outputs overwrite the files in `results/`, so a rerun can be
+compared with `git diff`. `python -m src.summarize` on its own rebuilds every table in
+`results/` from the saved option probabilities and predictions, without a GPU.
 
 All runs used one Colab T4 GPU: stage 1 takes about 30 minutes, stage 2 (three models and five
 fine-tuning runs) about 2.5 hours.
