@@ -1,0 +1,12 @@
+torch==2.14.1
+transformers==5.22.1
+peft==0.21.2
+datasets==4.8.5
+sentence-transformers==5.7.0
+rank-bm25==0.2.2
+nltk==3.9.1
+pypdf==7.2.0
+pdfminer.six==20260107
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.16.3
