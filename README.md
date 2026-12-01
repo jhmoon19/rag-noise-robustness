@@ -13,9 +13,9 @@ the model answered correctly without context and gets wrong with it), and reduce
 
 Averaging the answer distributions with and without context needs no training or tuning and
 is never worse than answering without retrieval. RAFT-style fine-tuning of the 1.5B model on
-SciQ gives a similar result (RAG 76.1%, negative-flip rate 2.6%). With 310 questions the
-differences are 1–5 points; none survives Holm correction over the 54 comparisons made, so
-they are reported as a consistent direction, not as significant gains.
+SciQ gives a similar result (RAG 76.1%, negative-flip rate 2.6%). The differences are 1–5
+points on 310 questions, so they are reported as a consistent direction rather than as
+significant gains (see Limitations).
 
 This started from the four weekly labs of Advanced Topics in NLP (University of Edinburgh,
 2026): evaluating GPT-2 on MMLU, building a vector index from a PDF, encoder-based QA and a
