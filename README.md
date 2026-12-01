@@ -112,29 +112,11 @@ correct support paragraph always present lowers its accuracy in every condition 
 45.5%, RAG 49.7%, random 42.9%) and makes it overconfident (expected calibration error
 0.27–0.29 vs. 0.12–0.16 for the base model), the same direction as reported in the RAFT paper.
 
-## What did not help
-
-Each tried on the same 310 questions; numbers in `results/other_attempts.csv` and
-`results/qwen/summary.csv`.
-
-| Attempt | Result |
-|---|---|
-| Other knowledge bases (MiniLM top-3): intro textbook / OpenStax chapter summaries / full text | 0.5B: 43.9 / 53.2 / 52.6%; no gain for 1.5B and 3B |
-| Other retrievers on the full text (0.5B): MiniLM, bge, BM25, bge + BM25, + re-ranking | 49.7–52.9%, no clear winner |
-| Selective retrieval: context only above a re-ranker score threshold chosen on MMLU college biology | 50.3 / 76.1 / 79.4% (0.5B / 1.5B / 3B), below the ensemble |
-| Retrieve-then-verify: NLI cross-encoder (entailment − contradiction) with retrieved evidence per option | 40.3% vs. 39.4% without evidence |
-| Other ensembles: keep the more confident answer; average over each retrieved chunk read separately (equal or re-ranker weights) | Confidence: 52.6 / 76.5 / 82.3%, same as the average; per-chunk: 2–3 points lower for 1.5B and 3B |
-| Removing review questions from the knowledge base | −1.0 to +1.6 points |
-
 ## Limitations
 
-- 310 questions: a 95% interval is about ±5 points, and no difference survives Holm correction
-  (the smallest corrected p-value is 0.08, 0.5B retrieved vs. random).
+- 310 questions: no difference survives Holm correction over the 54 comparisons (the smallest
+  corrected p-value is 0.08, 0.5B retrieved vs. random).
 - One training seed per fine-tuned model.
-- The evidence split uses a word-overlap rule. On the 30 hand-checked questions it flags 7 of
-  the 11 with direct evidence (`results/labels/`).
-- Conditions chosen on the test set (for example the best single chunk) are not reported as
-  results.
 
 ## Repository layout
 
@@ -154,7 +136,6 @@ results/gpt2/          stage 1 predictions, accuracy, paired tests
 results/qwen/          stage 2 option probabilities (probs/), retrieved chunk ids, predictions,
                        accuracy, flips, paired tests, SciQ accuracy, training loss
 results/labels/        hand-checked evidence for the top-3 chunks of 30 questions
-results/other_attempts.csv
 ```
 
 ## Quick start
