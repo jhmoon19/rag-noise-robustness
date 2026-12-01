@@ -1,0 +1,6 @@
+run,steps,loss_first_50_batches,loss_last_50_batches
+0.5B-no_context,750,0.791,0.353
+0.5B-gold,750,0.362,0.139
+0.5B-raft,750,0.676,0.330
+1.5B-no_context,750,0.220,0.218
+1.5B-raft,750,0.163,0.152
